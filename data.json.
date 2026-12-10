@@ -1,0 +1,47 @@
+{
+  "name": "عبدالرحمن",
+  "bio": "تيل بلفقير",
+  "avatar": "",
+  "links": [
+    {
+      "title": "تيك توك",
+      "url": "https://www.tiktok.com/@id4hj",
+      "icon": "fab fa-tiktok"
+    },
+    {
+      "title": "إنستغرام",
+      "url": "https://www.instagram.com/id1hj",
+      "icon": "fab fa-instagram"
+    },
+    {
+      "title": "تلغرام",
+      "url": "https://t.me/hskphse",
+      "icon": "fab fa-telegram"
+    },
+    {
+      "title": "يوتيوب",
+      "url": "",
+      "icon": "fab fa-youtube"
+    },
+    {
+      "title": "سناب شات",
+      "url": "",
+      "icon": "fab fa-snapchat"
+    },
+    {
+      "title": "فيسبوك",
+      "url": "",
+      "icon": "fab fa-facebook"
+    },
+    {
+      "title": "واتساب",
+      "url": "",
+      "icon": "fab fa-whatsapp"
+    },
+    {
+      "title": "البريد الإلكتروني",
+      "url": "",
+      "icon": "fas fa-envelope"
+    }
+  ]
+}
