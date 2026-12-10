@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روابطي | الفضاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+  
+  body {
+    min-height: 100vh;
+    background-color: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    color: #fff;
+    overflow: hidden; /* لمنع التمرير أثناء حركة النجوم */
+  }
+
+  /* حركة النجوم في الخلفية */
+  #starfield {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+  }
+
+  /* البطاقة الزجاجية */
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(15, 15, 20, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 30px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    animation: floatCard 6s ease-in-out infinite;
+  }
+
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* الصورة الكبيرة مع نبض ضوئي */
+  .avatar-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px auto;
+  }
+
+  .avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 2;
+    background-color: #111;
+  }
+
+  .avatar-container::after {
+    content: '';
+    position: absolute;
+    top: -5px; left: -5px; right: -5px; bottom: -5px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ffffff, #555555, #ffffff);
+    z-index: 1;
+    filter: blur(15px);
+    opacity: 0.5;
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    0% { transform: scale(0.95); opacity: 0.3; filter: blur(10px); }
+    100% { transform: scale(1.05); opacity: 0.8; filter: blur(20px); }
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+
+  .bio {
+    color: #a0a0b0;
+    font-size: 15px;
+    margin-bottom: 35px;
+    font-weight: 400;
+  }
+
+  /* أزرار الروابط الأسطورية */
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .links a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #e0e0e0;
+    text-decoration: none;
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* تأثير الضوء المار عبر الزر */
+  .links a::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    transition: all 0.5s;
+  }
+
+  .links a:hover::before {
+    left: 100%;
+  }
+
+  .links a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.03) translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .links a i {
+    font-size: 22px;
+    width: 30px;
+    text-align: center;
+    color: #fff;
+  }
+
+  .links a span {
+    flex: 1;
+    text-align: right;
+  }
+
+  .links a .arrow {
+    font-size: 14px;
+    opacity: 0.3;
+    transition: 0.3s;
+  }
+
+  .links a:hover .arrow {
+    opacity: 1;
+    transform: translateX(-5px);
+  }
+
+  .footer {
+    margin-top: 35px;
+    color: #555;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* شاشة التحميل */
+  #loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; justify-content: center; align-items: center; z-index: 999; transition: opacity 0.5s; }
+  .spinner { border: 3px solid rgba(255,255,255,0.05); width: 50px; height: 50px; border-radius: 50%; border-top-color: #fff; animation: spin 1s linear infinite; }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+  @media(max-width:480px){
+    .card { padding: 35px 20px; border-radius: 24px; }
+    .avatar-container { width: 130px; height: 130px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- الخلفية الفضائية للنجوم -->
+<canvas id="starfield"></canvas>
+
+<div id="loader"><div class="spinner"></div></div>
+
+<div class="card">
+  <div class="avatar-container">
+    <img class="avatar" id="avatar" src="" alt="صورتي">
+  </div>
+  
+  <h1 id="name">جاري التحميل...</h1>
+  <p class="bio" id="bio"></p>
+  
+  <div class="links" id="links"></div>
+  
+  <div class="footer">© <span id="year"></span> جميع الحقوق محفوظة</div>
+</div>
+
+<script>
+/* ==========================================
+   1. كود حركة النجوم (Space / Stars Effect)
+   ========================================== */
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+
+let width, height;
+function resize() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const stars = [];
+const numStars = 150;
+
+for(let i = 0; i < numStars; i++) {
+  stars.push({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    z: Math.random() * 2 + 1, // حجم النجمة
+    speed: Math.random() * 0.5 + 0.1, // سرعة السقوط
+    opacity: Math.random() * 0.5 + 0.3
+  });
+}
+
+function animateStars() {
+  ctx.clearRect(0, 0, width, height);
+  
+  stars.forEach(star => {
+    // رسم النجمة
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.z, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+    ctx.fill();
+    
+    // تحريك النجمة للأسفل (تتناثر)
+    star.y += star.speed;
+    
+    // إذا خرجت من الشاشة، تعود للأعلى
+    if(star.y > height) {
+      star.y = 0;
+      star.x = Math.random() * width;
+    }
+  });
+  
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+
+/* ==========================================
+   2. كود جلب البيانات من لوحة التحكم
+   ========================================== */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+fetch('data.json')
+  .then(response => response.json())
+  .then(data => {
+    document.getElementById("name").textContent = data.name || "بدون اسم";
+    document.getElementById("bio").textContent = data.bio || "";
+    
+    // حل مشكلة الصورة إذا لم تكن موجودة
+    const imgSrc = data.avatar || "https://via.placeholder.com/150/000000/FFFFFF?text=Photo";
+    document.getElementById("avatar").src = imgSrc;
+
+    const linksBox = document.getElementById("links");
+    linksBox.innerHTML = "";
+    
+    if (data.links && data.links.length > 0) {
+      data.links.forEach(l => {
+        if(!l.title) return; // تجاهل الروابط الفارغة
+        
+        const a = document.createElement("a");
+        a.href = l.url || "#";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        
+        // حل مشكلة undefined (إذا لم توجد أيقونة، نضع أيقونة رابط افتراضية)
+        const iconClass = l.icon && l.icon !== "undefined" ? l.icon : "fas fa-link"; 
+        a.innerHTML = `<i class="${iconClass}"></i><span>${l.title}</span><i class="fas fa-chevron-left arrow"></i>`;
+        linksBox.appendChild(a);
+      });
+    }
+    
+    const loader = document.getElementById("loader");
+    loader.style.opacity = '0';
+    setTimeout(() => loader.style.display = 'none', 500);
+  })
+  .catch(error => {
+    console.error('خطأ:', error);
+    document.getElementById("name").textContent = "عذراً، حدث خطأ في تحميل البيانات";
+    document.getElementById("loader").style.display = 'none';
+  });
+</script>
+</body>
+</html>
