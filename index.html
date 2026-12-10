@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معاينة الموقع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root[data-theme="dark"] {
+    --bg-primary: #050505; --bg-card: rgba(20, 20, 25, 0.7); --text-primary: #ffffff;
+    --text-secondary: #a0a0b0; --border-color: rgba(255, 255, 255, 0.08);
+    --link-bg: rgba(255, 255, 255, 0.04); --link-hover: rgba(255, 255, 255, 0.1);
+    --accent-color: #6c5ce7; --accent-glow: rgba(108, 92, 231, 0.5); --shadow-main: 0 20px 40px rgba(0, 0, 0, 0.8);
+  }
+  :root[data-theme="light"] {
+    --bg-primary: #f0f2f5; --bg-card: rgba(255, 255, 255, 0.8); --text-primary: #1a1a1a;
+    --text-secondary: #555555; --border-color: rgba(0, 0, 0, 0.08);
+    --link-bg: rgba(0, 0, 0, 0.03); --link-hover: rgba(0, 0, 0, 0.08);
+    --accent-color: #0984e3; --accent-glow: rgba(9, 132, 227, 0.5); --shadow-main: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+  body { min-height: 100vh; background-color: var(--bg-primary); color: var(--text-primary); display: flex; justify-content: center; align-items: center; padding: 20px 20px 90px 20px; overflow-x: hidden; transition: 0.5s; }
+  #particle-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .glass-card { position: relative; z-index: 10; width: 100%; max-width: 420px; background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border-color); border-radius: 35px; padding: 45px 25px; text-align: center; box-shadow: var(--shadow-main); animation: fadeInUp 1s forwards; opacity: 0; transform: translateY(40px); }
+  .avatar-container { position: relative; width: 130px; height: 130px; margin: 0 auto 25px auto; }
+  .avatar-image { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid var(--bg-card); z-index: 2; position: relative; }
+  .avatar-glow { position: absolute; inset: -5px; border-radius: 50%; background: linear-gradient(45deg, var(--accent-color), transparent); z-index: 1; filter: blur(15px); opacity: 0.7; animation: glowSpin 4s linear infinite; }
+  .status-badge { position: absolute; bottom: 8px; right: 8px; width: 22px; height: 22px; background: #00b894; border: 3px solid var(--bg-card); border-radius: 50%; z-index: 3; box-shadow: 0 0 10px #00b894; }
+  .profile-name { font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+  .profile-bio { font-size: 15px; color: var(--text-secondary); margin-bottom: 35px; min-height: 24px; }
+  .typewriter-cursor { display: inline-block; width: 2px; height: 15px; background: var(--accent-color); animation: blink 1s step-end infinite; }
+  .links-wrapper { display: flex; flex-direction: column; gap: 15px; }
+  .link-button { display: flex; align-items: center; padding: 16px 22px; background: var(--link-bg); color: var(--text-primary); text-decoration: none; border-radius: 18px; font-size: 16px; font-weight: 700; border: 1px solid var(--border-color); transition: 0.3s; opacity: 0; transform: translateX(20px); animation: slideIn 0.5s forwards; }
+  .link-button:hover { background: var(--link-hover); transform: translateY(-3px) scale(1.02); border-color: var(--accent-color); }
+  .link-button:nth-child(1) { animation-delay: 0.1s; } .link-button:nth-child(2) { animation-delay: 0.2s; } .link-button:nth-child(3) { animation-delay: 0.3s; }
+  .link-icon { font-size: 22px; width: 35px; text-align: center; } .link-title { flex: 1; text-align: right; } .link-arrow { font-size: 14px; opacity: 0.3; }
+  .bottom-nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border-color); border-radius: 30px; display: flex; gap: 20px; padding: 12px 25px; z-index: 100; }
+  .nav-btn { background: none; border: none; color: var(--text-secondary); font-size: 20px; cursor: pointer; width: 45px; height: 45px; border-radius: 50%; transition: 0.3s; }
+  .nav-btn:hover { background: var(--link-hover); color: var(--accent-color); transform: scale(1.1); }
+  @keyframes spin { 100% { transform: rotate(360deg); } } @keyframes blink { 50% { opacity: 0; } } @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } } @keyframes slideIn { to { opacity: 1; transform: translateX(0); } } @keyframes glowSpin { 100% { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<canvas id="particle-canvas"></canvas>
+<div class="glass-card">
+  <div class="avatar-container">
+    <div class="avatar-glow"></div>
+    <img class="avatar-image" id="profile-avatar" src="https://ui-avatars.com/api/?name=Abdulrahman&background=6c5ce7&color=fff&size=200" alt="صورتي">
+    <div class="status-badge"></div>
+  </div>
+  <h1 class="profile-name" id="profile-name">عبدالرحمن</h1>
+  <p class="profile-bio" id="profile-bio"></p>
+  <div class="links-wrapper" id="links-container"></div>
+</div>
+<div class="bottom-nav">
+  <button class="nav-btn" onclick="toggleTheme()"><i class="fas fa-moon" id="theme-icon"></i></button>
+  <button class="nav-btn"><i class="fas fa-share-alt"></i></button>
+</div>
+<script>
+  const html = document.documentElement;
+  function toggleTheme() {
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('theme-icon').className = isDark ? 'fas fa-moon' : 'fas fa-sun';
+  }
+  const canvas = document.getElementById('particle-canvas'); const ctx = canvas.getContext('2d');
+  let particles = []; let mouse = { x: null, y: null, radius: 120 };
+  window.addEventListener('mousemove', e => { mouse.x = e.x; mouse.y = e.y; });
+  window.addEventListener('touchmove', e => { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; });
+  window.addEventListener('resize', () => { canvas.width = innerWidth; canvas.height = innerHeight; init(); });
+  class Particle {
+    constructor(x, y, dx, dy, size) { this.x = x; this.y = y; this.dx = dx; this.dy = dy; this.size = size; }
+    draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = html.getAttribute('data-theme') === 'dark' ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.2)'; ctx.fill(); }
+    update() {
+      if (this.x > canvas.width || this.x < 0) this.dx = -this.dx; if (this.y > canvas.height || this.y < 0) this.dy = -this.dy;
+      let dx = mouse.x - this.x; let dy = mouse.y - this.y; let dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < mouse.radius + this.size) { if (mouse.x < this.x) this.x += 2; if (mouse.x > this.x) this.x -= 2; if (mouse.y < this.y) this.y += 2; if (mouse.y > this.y) this.y -= 2; }
+      this.x += this.dx; this.y += this.dy; this.draw();
+    }
+  }
+  function init() {
+    particles = []; canvas.width = innerWidth; canvas.height = innerHeight;
+    for (let i = 0; i < (canvas.height * canvas.width) / 10000; i++) {
+      let size = Math.random() * 2 + 1; let x = Math.random() * innerWidth; let y = Math.random() * innerHeight;
+      particles.push(new Particle(x, y, (Math.random() - 0.5) * 1, (Math.random() - 0.5) * 1, size));
+    }
+  }
+  function connect() {
+    let lineColor = html.getAttribute('data-theme') === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+    for (let a = 0; a < particles.length; a++) {
+      for (let b = a; b < particles.length; b++) {
+        let dist = ((particles[a].x - particles[b].x)**2 + (particles[a].y - particles[b].y)**2);
+        if (dist < (canvas.width/7) * (canvas.height/7)) { ctx.strokeStyle = lineColor; ctx.beginPath(); ctx.moveTo(particles[a].x, particles[a].y); ctx.lineTo(particles[b].x, particles[b].y); ctx.stroke(); }
+      }
+    }
+  }
+  function animate() { requestAnimationFrame(animate); ctx.clearRect(0, 0, innerWidth, innerHeight); particles.forEach(p => p.update()); connect(); }
+  init(); animate();
+
+  // بيانات المعاينة (اسمك وروابطك)
+  const data = {
+    name: "عبدالرحمن",
+    bio: "تيل بلفقير | صانع محتوى",
+    links: [
+      { title: "تيك توك", url: "https://www.tiktok.com/@id4hj", icon: "fab fa-tiktok" },
+      { title: "إنستغرام", url: "https://www.instagram.com/id1hj", icon: "fab fa-instagram" },
+      { title: "تلغرام", url: "https://t.me/hskphse", icon: "fab fa-telegram" }
+    ]
+  };
+
+  setTimeout(() => {
+    let i = 0; const text = data.bio; const bioEl = document.getElementById('profile-bio');
+    bioEl.innerHTML = '<span class="typewriter-cursor"></span>';
+    const cursor = bioEl.querySelector('.typewriter-cursor');
+    function type() { if (i < text.length) { cursor.insertAdjacentText('beforebegin', text.charAt(i)); i++; setTimeout(type, 50); } else { setTimeout(() => cursor.remove(), 2000); } }
+    type();
+
+    const linksBox = document.getElementById('links-container');
+    data.links.forEach(l => {
+      const a = document.createElement('a'); a.href = l.url; a.target = "_blank"; a.className = "link-button";
+      a.innerHTML = `<i class="${l.icon} link-icon"></i><span class="link-title">${l.title}</span><i class="fas fa-chevron-left link-arrow"></i>`;
+      linksBox.appendChild(a);
+    });
+  }, 500);
+</script>
+</body>
+</html>
