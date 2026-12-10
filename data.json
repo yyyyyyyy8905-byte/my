@@ -1,0 +1,17 @@
+{
+  "name": "اسمك هنا",
+  "bio": "وصف قصير عنك",
+  "avatar": "https://i.pravatar.cc/200",
+  "links": [
+    {
+      "title": "تيك توك",
+      "url": "https://tiktok.com/@username",
+      "icon": "fab fa-tiktok"
+    },
+    {
+      "title": "إنستغرام",
+      "url": "https://instagram.com/username",
+      "icon": "fab fa-instagram"
+    }
+  ]
+}
