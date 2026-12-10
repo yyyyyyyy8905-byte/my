@@ -7,7 +7,7 @@ content:
         type: string
       - name: bio
         type: text
-      - name: avatar
+      - name: data
         type: image
       - name: links
         type: object
